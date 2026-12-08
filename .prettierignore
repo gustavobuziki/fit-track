@@ -1,0 +1,7 @@
+.next
+node_modules
+src/types/database.ts
+supabase/.temp
+FitTrack-prompt.md
+supabase/config.jsonc
+package-lock.json
