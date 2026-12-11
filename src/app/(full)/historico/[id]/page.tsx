@@ -59,7 +59,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
         title={`Treino ${session.workout_day_label}`}
         subtitle={<LocalDate iso={session.started_at} variant="dayTime" />}
       />
-      <main className="animate-fade-in mx-auto max-w-md space-y-4 px-4 py-5 pb-10">
+      <main className="animate-fade-in container-app space-y-4 px-4 py-5 pb-10">
         {session.status === 'abandonada' && (
           <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
             Treino encerrado sem séries registradas.

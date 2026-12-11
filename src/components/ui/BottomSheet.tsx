@@ -97,7 +97,7 @@ function SheetPanel({
   }, [id])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
       <div
         className="animate-fade-in absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={() => onClose()}
@@ -111,12 +111,12 @@ function SheetPanel({
         tabIndex={-1}
         style={dragY ? { transform: `translateY(${dragY}px)`, transition: 'none' } : undefined}
         className={cn(
-          'animate-slide-up pb-safe border-ink-800 bg-ink-900 relative flex max-h-[90vh] w-full max-w-md flex-col rounded-t-3xl border border-b-0 shadow-2xl transition-transform outline-none',
+          'animate-slide-up sm:animate-scale-in pb-safe border-ink-800 bg-ink-900 relative flex max-h-[90vh] w-full max-w-md flex-col rounded-t-3xl border border-b-0 shadow-2xl transition-transform outline-none sm:max-h-[85vh] sm:rounded-3xl sm:border-b sm:pb-0',
           className,
         )}
       >
         <div
-          className="shrink-0 cursor-grab touch-none px-5 pt-3 pb-2"
+          className="shrink-0 cursor-grab touch-none px-5 pt-3 pb-2 sm:cursor-auto sm:pt-5"
           onTouchStart={(e) => {
             dragStart.current = e.touches[0]?.clientY ?? null
           }}
@@ -131,7 +131,7 @@ function SheetPanel({
             dragStart.current = null
           }}
         >
-          <div className="bg-ink-700 mx-auto mb-3 h-1.5 w-10 rounded-full" aria-hidden />
+          <div className="bg-ink-700 mx-auto mb-3 h-1.5 w-10 rounded-full sm:hidden" aria-hidden />
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <h2 id={`${id}-title`} className={cn('text-lg font-bold', hideTitle && 'sr-only')}>

@@ -9,16 +9,24 @@ import { useToast } from '@/components/ui/Toast'
 import { createProtocol, setActiveProtocol } from '@/lib/actions/protocols'
 import { NameForm } from './ProtocolEditor'
 
-export function NewProtocolButton({ variant = 'primary' }: { variant?: 'primary' | 'header' }) {
+export function NewProtocolButton({ variant = 'primary' }: { variant?: 'primary' | 'fab' }) {
   const [open, setOpen] = useState(false)
   const router = useRouter()
   return (
     <>
-      {variant === 'header' ? (
-        <Button size="sm" onClick={() => setOpen(true)}>
-          <Plus className="size-4" aria-hidden />
-          Novo
-        </Button>
+      {variant === 'fab' ? (
+        // Botão flutuante: no celular fica acima da barra de abas; no tablet/desktop
+        // as abas estão na lateral, então vai para o canto inferior direito.
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Novo protocolo"
+          title="Novo protocolo"
+          className="bg-primary-600 hover:bg-primary-500 shadow-primary-600/40 fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 inline-flex size-14 items-center justify-center gap-2 rounded-2xl font-semibold text-white shadow-xl transition active:scale-95 md:right-8 md:bottom-8 md:h-14 md:w-auto md:px-5"
+        >
+          <Plus className="size-6" aria-hidden />
+          <span className="hidden md:inline">Novo protocolo</span>
+        </button>
       ) : (
         <Button fullWidth onClick={() => setOpen(true)}>
           <Plus className="size-5" aria-hidden />

@@ -17,7 +17,7 @@ export function CardSkeleton({ lines = 3 }: { lines?: number }) {
 
 export function PageSkeleton({ cards = 3 }: { cards?: number }) {
   return (
-    <div className="mx-auto max-w-md space-y-4 px-4 py-6" role="status" aria-label="Carregando">
+    <div className="container-app space-y-4 px-4 py-6" role="status" aria-label="Carregando">
       <Skeleton className="h-8 w-1/2" />
       {Array.from({ length: cards }, (_, i) => (
         <CardSkeleton key={i} />

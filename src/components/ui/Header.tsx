@@ -18,7 +18,7 @@ export function Header({ title, subtitle, left, right, className, large = false 
         className,
       )}
     >
-      <div className="mx-auto flex min-h-14 max-w-md items-center gap-2 px-3">
+      <div className="container-app flex min-h-14 items-center gap-2 px-3">
         {left && <div className="flex shrink-0 items-center">{left}</div>}
         <div className={cn('min-w-0 flex-1', !left && 'pl-1')}>
           {typeof title === 'string' ? (
