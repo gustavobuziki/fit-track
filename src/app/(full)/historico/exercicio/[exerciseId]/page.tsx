@@ -97,7 +97,7 @@ export default async function ExerciseHistoryPage({
         title={exercise.name}
         subtitle={`${sessions.length} ${sessions.length === 1 ? 'treino' : 'treinos'}`}
       />
-      <main className="animate-fade-in mx-auto max-w-md space-y-4 px-4 py-5 pb-10">
+      <main className="animate-fade-in container-app space-y-4 px-4 py-5 pb-10">
         <MuscleGroupTag group={exercise.muscle_group} />
 
         {isLoad && (maxSet || bestVolume) && (

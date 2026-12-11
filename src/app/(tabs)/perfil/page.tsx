@@ -31,7 +31,7 @@ export default async function PerfilPage() {
   return (
     <>
       <Header title="Perfil" large />
-      <main className="animate-fade-in mx-auto max-w-md space-y-5 px-4 py-5">
+      <main className="animate-fade-in container-app space-y-5 px-4 py-5 md:px-6 md:py-8">
         <section className="border-ink-800 bg-ink-900 flex items-center gap-4 rounded-3xl border p-5">
           <span
             className="from-primary-500 to-accent-500 shadow-primary-600/30 inline-flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-2xl font-extrabold text-white shadow-lg"
@@ -51,7 +51,7 @@ export default async function PerfilPage() {
           </div>
         </section>
 
-        <dl className="grid grid-cols-2 gap-3">
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {items.map(({ icon: Icon, label, value }) => (
             <div key={label} className="border-ink-800 bg-ink-900 rounded-2xl border p-4">
               <dt className="text-ink-400 flex items-center gap-1.5 text-xs font-medium">
@@ -63,7 +63,9 @@ export default async function PerfilPage() {
           ))}
         </dl>
 
-        <SignOutButton />
+        <div className="lg:max-w-xs">
+          <SignOutButton />
+        </div>
 
         <footer className="text-ink-500 flex flex-col items-center gap-2 pt-4 pb-2 text-center text-xs">
           <Logo size="sm" />

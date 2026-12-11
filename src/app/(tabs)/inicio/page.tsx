@@ -97,21 +97,24 @@ export default async function InicioPage({
     <>
       <NoticeToast message={notice} />
       <Header
-        left={<Logo size="sm" />}
+        left={<Logo size="sm" className="md:hidden" />}
         title={<span className="text-lg font-bold">Olá, {firstName}</span>}
         subtitle={days?.[0]?.protocols?.name ? `Protocolo: ${days[0].protocols.name}` : undefined}
       />
-      <main className="animate-fade-in mx-auto max-w-md space-y-4 px-4 py-5">
+      <main className="animate-fade-in container-app space-y-4 px-4 py-5 md:px-6 md:py-8 lg:grid lg:grid-cols-3 lg:items-start lg:gap-5 lg:space-y-0">
         {openSession && (
-          <ActiveSessionBanner
-            sessionId={openSession.id}
-            label={openSession.workout_day_label}
-            startedAt={openSession.started_at}
-          />
+          <div className="lg:col-span-3">
+            <ActiveSessionBanner
+              sessionId={openSession.id}
+              label={openSession.workout_day_label}
+              startedAt={openSession.started_at}
+            />
+          </div>
         )}
 
         {!activeId ? (
           <EmptyState
+            className="lg:col-span-2"
             icon={ClipboardList}
             title="Crie seu primeiro protocolo"
             description="Monte sua divisão de treinos (ex.: ABCD) e o FitTrack mostra sempre o próximo treino."
@@ -123,6 +126,7 @@ export default async function InicioPage({
           />
         ) : !nextDay || nextDay.workout_items.length === 0 ? (
           <EmptyState
+            className="lg:col-span-2"
             icon={Dumbbell}
             title="Adicione exercícios ao seu protocolo"
             description={
@@ -139,7 +143,7 @@ export default async function InicioPage({
         ) : (
           <section
             aria-label="Próximo treino"
-            className="border-ink-800 bg-ink-900 relative overflow-hidden rounded-3xl border p-5"
+            className="border-ink-800 bg-ink-900 relative overflow-hidden rounded-3xl border p-5 md:p-7 lg:col-span-2"
           >
             <div
               className="bg-primary-600/20 pointer-events-none absolute -top-20 -right-16 size-56 rounded-full blur-3xl"
@@ -186,7 +190,7 @@ export default async function InicioPage({
           </section>
         )}
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
           <StatCard icon={CalendarCheck} label="Último treino">
             {lastSession?.ended_at ? (
               <>
