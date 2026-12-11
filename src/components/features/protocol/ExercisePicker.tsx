@@ -164,10 +164,13 @@ export function ExercisePicker({
         ))
       )}
 
-      <Button variant="secondary" fullWidth onClick={() => setCreating(true)}>
-        <Plus className="size-4" aria-hidden />
-        Criar exercício personalizado
-      </Button>
+     
+      <div className="border-ink-800 bg-ink-900 sticky -bottom-4 rounded-b-2xl z-10 -mx-5 -mb-4 border-t px-5 pt-3 pb-4">
+        <Button variant="secondary" fullWidth onClick={() => setCreating(true)}>
+          <Plus className="size-4" aria-hidden />
+          Criar exercício personalizado
+        </Button>
+      </div>
 
       <ConfirmSheet
         open={toDelete !== null}
