@@ -481,7 +481,7 @@ export function SessionScreen({
     <div className="flex min-h-dvh flex-col">
       {/* Header */}
       <header className="pt-safe border-ink-800/60 bg-ink-950/85 sticky top-0 z-30 border-b backdrop-blur-xl">
-        <div className="mx-auto flex min-h-14 max-w-md items-center gap-2 px-3">
+        <div className="container-app flex min-h-14 items-center gap-2 px-3">
           <IconButton label="Sair do treino" onClick={() => setSheet('exit')}>
             <X className="size-6" aria-hidden />
           </IconButton>
@@ -513,7 +513,7 @@ export function SessionScreen({
 
         {/* Progresso */}
         <div
-          className="mx-auto flex max-w-md gap-1 px-4 pb-2.5"
+          className="container-app flex gap-1 px-4 pb-2.5"
           role="tablist"
           aria-label="Exercícios do treino"
         >
@@ -546,7 +546,7 @@ export function SessionScreen({
       {/* Exercício atual */}
       <main
         key={`${index}-${current.exercise_id}`}
-        className="animate-fade-in mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-48"
+        className="animate-fade-in container-app flex-1 px-4 pt-4 pb-48"
         onTouchStart={(e) => {
           const t = e.touches[0]
           touchStart.current = t ? { x: t.clientX, y: t.clientY } : null
@@ -664,7 +664,7 @@ export function SessionScreen({
 
       {/* Barra inferior fixa */}
       <div className="pb-safe from-ink-950 via-ink-950/95 fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t to-transparent pt-6">
-        <div className="mx-auto max-w-md px-4 pb-4">
+        <div className="container-app px-4 pb-4">
           {rest && (
             <RestTimer
               key={rest.id}

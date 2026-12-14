@@ -60,12 +60,9 @@ export default async function ProtocolosPage() {
 
   return (
     <>
-      <Header
-        title="Protocolos"
-        large
-        right={cards.length > 0 && <NewProtocolButton variant="header" />}
-      />
-      <main className="animate-fade-in mx-auto max-w-md space-y-6 px-4 py-5">
+      <Header title="Protocolos" large />
+      {cards.length > 0 && <NewProtocolButton variant="fab" />}
+      <main className="animate-fade-in container-app space-y-6 px-4 pt-5 pb-24 md:px-6 md:pt-8 md:pb-28">
         {cards.length === 0 ? (
           <EmptyState
             icon={ClipboardList}
@@ -97,7 +94,7 @@ export default async function ProtocolosPage() {
                   <ChevronRight className="size-4 transition group-open:rotate-90" aria-hidden />
                   Arquivados ({archived.length})
                 </summary>
-                <div className="mt-2 space-y-2">
+                <div className="mt-2 grid gap-2 lg:grid-cols-2 lg:gap-3">
                   {archived.map((c) => (
                     <ProtocolRow key={c.id} card={c} />
                   ))}
@@ -117,7 +114,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <h2 className="text-ink-500 mb-2 px-1 text-xs font-semibold tracking-wide uppercase">
         {title}
       </h2>
-      <div className="space-y-2">{children}</div>
+      <div className="grid gap-2 lg:grid-cols-2 lg:gap-3">{children}</div>
     </section>
   )
 }

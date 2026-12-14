@@ -104,6 +104,25 @@
   }
 }
 
+/*
+ * Largura do conteúdo. Celular: coluna estreita. Tablet/desktop: mais largo.
+ * Layouts podem sobrescrever --app-width (ex.: as abas usam mais espaço no desktop).
+ */
+:root {
+  --app-width: 28rem;
+}
+@media (min-width: 48rem) {
+  :root {
+    --app-width: 42rem;
+  }
+}
+
+@utility container-app {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--app-width);
+}
+
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }

@@ -166,7 +166,7 @@ export function ProtocolEditor({ protocol, isActive, days, exercises }: Protocol
       {/* Tabs dos dias */}
       <div className="border-ink-800/60 bg-ink-950/90 sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 border-b backdrop-blur-xl">
         <div
-          className="mx-auto flex max-w-md items-center gap-2 overflow-x-auto px-4 py-3"
+          className="container-app flex items-center gap-2 overflow-x-auto px-4 py-3"
           role="tablist"
           aria-label="Treinos do protocolo"
         >
@@ -213,7 +213,7 @@ export function ProtocolEditor({ protocol, isActive, days, exercises }: Protocol
         </div>
       </div>
 
-      <main className="animate-fade-in mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-32">
+      <main className="animate-fade-in container-app flex-1 px-4 pt-4 pb-32">
         {!selected ? (
           <EmptyState
             icon={Dumbbell}
@@ -314,7 +314,7 @@ export function ProtocolEditor({ protocol, isActive, days, exercises }: Protocol
 
       {selected && (
         <div className="pb-safe from-ink-950 via-ink-950/95 fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t to-transparent pt-6">
-          <div className="mx-auto max-w-md px-4 pb-4">
+          <div className="container-app px-4 pb-4">
             <Button size="lg" fullWidth onClick={() => setSheet({ kind: 'add' })}>
               <Plus className="size-5" aria-hidden />
               Adicionar exercício
@@ -720,6 +720,7 @@ function AddExerciseSheet({
 }) {
   const [chosen, setChosen] = useState<ExerciseOption | null>(null)
   const title = useMemo(() => (chosen ? 'Configurar' : 'Escolher exercício'), [chosen])
+  
   return (
     <BottomSheet
       open={open}

@@ -80,7 +80,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col lg:flex-none">
       <h1 className="text-3xl font-extrabold tracking-tight">
         {isSignup ? 'Criar conta' : 'Bem-vindo de volta'}
       </h1>
@@ -94,6 +94,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
             label="Nome"
             icon={User}
             autoComplete="name"
+            placeholder="Seu nome"
             value={values.name}
             onChange={set('name')}
             error={errors.name}
@@ -105,6 +106,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
           type="email"
           icon={Mail}
           autoComplete="email"
+          placeholder="voce@email.com"
           inputMode="email"
           autoCapitalize="none"
           value={values.email}
@@ -116,6 +118,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
           type={showPassword ? 'text' : 'password'}
           icon={Lock}
           autoComplete={isSignup ? 'new-password' : 'current-password'}
+          placeholder={isSignup ? 'Crie uma senha' : 'Sua senha'}
           value={values.password}
           onChange={set('password')}
           error={errors.password}
@@ -152,7 +155,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
         </Button>
       </form>
 
-      <p className="text-ink-400 mt-auto pt-8 pb-8 text-center text-sm">
+      <p className="text-ink-400 mt-auto pt-8 pb-8 text-center text-sm lg:mt-0 lg:pb-0">
         {isSignup ? 'Já tem conta? ' : 'Ainda não tem conta? '}
         <Link
           href={isSignup ? '/login' : '/cadastro'}

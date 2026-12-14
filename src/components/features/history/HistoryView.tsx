@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronRight, Clock, Dumbbell, History, Search } from 'lucide-react'
+import { BicepsFlexed, ChevronRight, Clock, Dumbbell, History, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { buttonClasses } from '@/components/ui/Button'
@@ -126,7 +126,7 @@ function SessionsFeed({
             <h2 className="text-ink-500 mb-2 px-1 text-xs font-semibold tracking-wide uppercase">
               {g.label}
             </h2>
-            <ul className="space-y-2">
+            <ul className="grid gap-2 lg:grid-cols-2 lg:gap-3">
               {g.items.map((s) => (
                 <li key={s.id}>
                   <Link
@@ -134,7 +134,7 @@ function SessionsFeed({
                     className="border-ink-800 bg-ink-900 hover:border-ink-700 flex items-center gap-3 rounded-2xl border p-4 transition active:scale-[0.99]"
                   >
                     <span className="bg-primary-600/15 text-primary-300 inline-flex size-12 shrink-0 items-center justify-center rounded-xl text-xl font-extrabold">
-                      {s.label}
+                      <BicepsFlexed className="size-5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">

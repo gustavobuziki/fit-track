@@ -30,7 +30,7 @@ export default async function HistoricoPage() {
   return (
     <>
       <Header title="Histórico" large />
-      <main className="animate-fade-in mx-auto max-w-md px-4 py-5">
+      <main className="animate-fade-in container-app px-4 py-5 md:px-6 md:py-8">
         <HistoryView
           initialSessions={page.data.items}
           initialHasMore={page.data.hasMore}
